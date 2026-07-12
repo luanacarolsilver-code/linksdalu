@@ -1,0 +1,536 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    /* Cores do Tema (Inspiradas na Logomarca) */
+    --color-bg-start: #FFFBF9;
+    --color-bg-end: #F5E1D8;
+    --color-primary: #D67C6B; /* Rosa Terroso */
+    --color-primary-light: #E2978A;
+    --color-primary-dark: #8C483C;
+    --color-text-dark: #3C2A21; /* Marrom Escuro */
+    --color-text-muted: #6D5B52;
+    --color-white: #FFFFFF;
+    
+    /* WhatsApp Cores */
+    --color-whatsapp-start: #20BA56;
+    --color-whatsapp-end: #128C7E;
+    
+    /* Fontes */
+    --font-main: 'Outfit', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body {
+    font-family: var(--font-main);
+    background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+    color: var(--color-text-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+/* Background Decorativo Glow */
+.bg-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.bg-glow-1 {
+    background-color: var(--color-primary-light);
+    top: -50px;
+    left: -50px;
+}
+
+.bg-glow-2 {
+    background-color: #F0C4B8;
+    bottom: 10%;
+    right: -50px;
+}
+
+/* Container Principal */
+.container {
+    width: 100%;
+    max-width: 480px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Cabeçalho (Header) */
+.header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.avatar-container {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--color-white);
+    box-shadow: 0 8px 24px rgba(140, 72, 60, 0.15);
+    position: relative;
+    z-index: 2;
+}
+
+.pulse-ring {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 50%;
+    border: 4px solid var(--color-primary-light);
+    animation: ring-pulse 2.5s infinite;
+    z-index: 1;
+}
+
+@keyframes ring-pulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+.brand-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+.brand-tagline {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--color-primary);
+    margin-bottom: 12px;
+}
+
+.brand-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+/* Seção de Links */
+.links-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Botões do Linktree */
+.btn-link {
+    width: 100%;
+    padding: 16px 20px;
+    text-decoration: none;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(60, 42, 33, 0.04);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.btn-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.btn-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    flex-grow: 1;
+}
+
+.btn-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.btn-subtitle {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+/* Estilo Botão WhatsApp Principal */
+.btn-whatsapp {
+    background: linear-gradient(135deg, var(--color-whatsapp-start), var(--color-whatsapp-end));
+    color: var(--color-white);
+    border: none;
+    box-shadow: 0 8px 25px rgba(32, 186, 86, 0.3);
+}
+
+.btn-whatsapp .btn-icon {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-whatsapp .btn-icon svg {
+    fill: var(--color-white);
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(32, 186, 86, 0.45);
+}
+
+/* Efeito de Pulso no Botão WhatsApp */
+.btn-pulse {
+    animation: btn-glow-pulse 2s infinite alternate;
+}
+
+@keyframes btn-glow-pulse {
+    0% {
+        box-shadow: 0 4px 15px rgba(32, 186, 86, 0.3), 0 0 0 0px rgba(32, 186, 86, 0.4);
+    }
+    100% {
+        box-shadow: 0 8px 25px rgba(32, 186, 86, 0.4), 0 0 0 10px rgba(32, 186, 86, 0);
+    }
+}
+
+/* Badge no WhatsApp */
+.btn-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--color-white);
+    color: var(--color-whatsapp-end);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-bottom-left-radius: 12px;
+    letter-spacing: 0.5px;
+    box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilo Botão Instagram */
+.btn-instagram {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--color-text-dark);
+}
+
+.btn-instagram .btn-icon {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: var(--color-white);
+}
+
+.btn-instagram:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 39, 67, 0.1);
+}
+
+/* Estilo Botão Suporte / Contato */
+.btn-support {
+    background-color: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--color-text-dark);
+}
+
+.btn-support .btn-icon {
+    background-color: rgba(60, 42, 33, 0.08);
+    color: var(--color-text-dark);
+}
+
+.btn-support:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(60, 42, 33, 0.06);
+}
+
+/* Seção Benefícios */
+.benefits {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.benefit-item {
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.benefit-icon {
+    font-size: 1.2rem;
+}
+
+.benefit-text {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Rodapé (Footer) */
+.footer {
+    text-align: center;
+    width: 100%;
+    margin-top: 15px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(214, 124, 107, 0.15);
+}
+
+.copyright {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+}
+
+.disclaimer {
+    font-size: 0.65rem;
+    line-height: 1.4;
+    color: rgba(60, 42, 33, 0.45);
+    max-width: 95%;
+    margin: 0 auto;
+    text-align: justify;
+}
+
+/* Container de Notificações */
+.notification-container {
+    position: fixed;
+    bottom: 24px;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+@media (min-width: 480px) {
+    .notification-container {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: 380px;
+    }
+}
+
+/* Elemento de Notificação Individual (Toast) */
+.toast-notification {
+    pointer-events: auto;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 10px 30px rgba(60, 42, 33, 0.12);
+    
+    /* Animação Spring-like de Entrada */
+    animation: toast-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: all 0.4s ease;
+}
+
+.toast-notification.hide {
+    animation: toast-out 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+}
+
+.toast-avatar-container {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.toast-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #EEE3DB;
+}
+
+.toast-status-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 12px;
+    height: 12px;
+    background-color: #20BA56;
+    border-radius: 50%;
+    border: 2px solid var(--color-white);
+}
+
+.toast-details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.toast-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.toast-message {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 1px;
+}
+
+.toast-time {
+    font-size: 0.68rem;
+    color: rgba(32, 186, 86, 0.8);
+    font-weight: 600;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toast-time::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background-color: #20BA56;
+    border-radius: 50%;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(60, 42, 33, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.toast-close:hover {
+    color: var(--color-text-dark);
+}
+
+.toast-close svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Animações de Toast */
+@keyframes toast-in {
+    0% {
+        transform: translateY(40px) scale(0.9);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-out {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(20px) scale(0.95);
+        opacity: 0;
+    }
+}
+
+/* Responsividade adicional */
+@media (max-width: 375px) {
+    .brand-title {
+        font-size: 1.6rem;
+    }
+    .btn-link {
+        padding: 14px 16px;
+    }
+    .benefits {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .benefit-item {
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+        padding: 8px;
+    }
+}
